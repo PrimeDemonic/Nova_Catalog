@@ -619,5 +619,43 @@
     "Check a Moveworks claim against the vendor's docs before it goes into a skill or a design"
    ]
   }
+ ],
+ "instancePackages": [
+  {
+   "id": "nova-data-guard",
+   "name": "Nova Data Guard",
+   "shortLabel": "DG",
+   "version": "0.1.1",
+   "description": "An update set for the customer's instance. Their admin sets rules that hide chosen records from Nova's identities on the instance itself. It helps prevent accidental reads by those identities; they keep admin, so it doesn't stop deliberate admin access. It ships inactive, and its rules are set on the instance, separately from this project's Protected data.",
+   "minimumGuiVersion": "5.11.0",
+   "needs": [
+    "The Security Data Filter and Security Attributes plugins, and an admin to import and commit it"
+   ],
+   "steps": [
+    "Send both files to the customer's admin. Nova never imports them.",
+    "Import 0.1.0 from XML, Preview, Commit. Then the same for 0.1.1.",
+    "Assign nova_data_guard_admin directly to the admin who sets the rules.",
+    "Assign the restricted role directly to Nova's identities, never through a group.",
+    "Enter the rules. Pick a dedicated update set, then Activate and Verify each rule."
+   ],
+   "guideUrl": "https://github.com/Nova-Toolkit/Nova-Releases/blob/master/docs/nova-guides/environments-and-promotion.md#protected-data-on-the-instance",
+   "technicalNotes": "Two global update sets, committed in order. 0.1.0 is the engine: the rule table, the roles, the Preview, Apply and Verify actions and the write-protection ACLs, all inactive. 0.1.1 updates it: Activate and Deactivate replace Apply and set a read-only rule state, each confirms first and names the current update set, write protection cut to 11 ACLs (the 16 retired ones ship as DELETE rows), deny-unless read ACLs so restricted callers can't read the rules, and the Restricted users and Properties modules. Nothing in either file names a customer, an instance or a person. Nova checks each file's size and SHA-256 against this catalogue before it saves it.",
+   "files": [
+    {
+     "name": "nova-data-guard-0.1.0.xml",
+     "url": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/nova-data-guard-v0.1.0/nova-data-guard-0.1.0.xml",
+     "sha256": "0cc78a90ac30d83a065b7d2520d4095011290912b04c44a3d827f65ae559ecc6",
+     "bytes": 589130,
+     "note": "The engine: rule table, roles and actions. Commit this first."
+    },
+    {
+     "name": "nova-data-guard-0.1.1.xml",
+     "url": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/nova-data-guard-v0.1.1/nova-data-guard-0.1.1.xml",
+     "sha256": "0f2d22f91b4c54fe35ed183e6d0694cc86178ac94d8cbc32a3d504194aa85d15",
+     "bytes": 517806,
+     "note": "An update on top of 0.1.0. Commit it second."
+    }
+   ]
+  }
  ]
 }
