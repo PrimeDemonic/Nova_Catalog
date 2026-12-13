@@ -1,0 +1,27 @@
+{
+  "version": "2026.12.1",
+  "lanes": {
+    "EU": {
+      "provider": "bedrock",
+      "region": "eu-west-2",
+      "awsProfile": "nova-bedrock-eu",
+      "models": {
+        "opus": "eu.anthropic.claude-opus-5-5",
+        "sonnet": "eu.anthropic.claude-sonnet-5-5",
+        "haiku": "eu.anthropic.claude-haiku-5-5",
+        "fable": "opus"
+      }
+    },
+    "NA": {
+      "provider": "bedrock",
+      "region": "us-east-1",
+      "awsProfile": "nova-bedrock-na",
+      "models": {
+        "opus": "us.anthropic.claude-opus-5-5",
+        "sonnet": "us.anthropic.claude-sonnet-5-5",
+        "haiku": "us.anthropic.claude-haiku-5-5",
+        "fable": "opus"
+      }
+    }
+  }
+}
