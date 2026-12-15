@@ -164,6 +164,18 @@
      "description": "Client-side timeout for each Playwright action (click, screenshot, etc.). Playwright's own default of 5000ms is often too tight for ServiceNow UIs on corporate networks - screenshots wait on webfonts that can stall at a proxy."
     }
    },
+   "hosts": ["desktop", "cloud"],
+   "minimumContract": "1.0",
+   "settings": {
+    "browser": "arg:--browser",
+    "headed": "argIfFalse:--headless",
+    "screenshotsDir": "configJson",
+    "profileDir": "arg:--user-data-dir",
+    "profileMode": "host:browser-profiles",
+    "maxSlots": "host:browser-profiles",
+    "actionTimeoutMs": "arg:--timeout-action"
+   },
+   "egress": ["cdn.playwright.dev", "playwright.download.prss.microsoft.com", "{instance}"],
    "minimumGuiVersion": "2.7.0",
    "useCases": [
     "Building or validating Flow Designer flows",
@@ -194,6 +206,9 @@
    },
    "mcpToolPrefix": "NovaRecorder",
    "requiresConfig": false,
+   "hosts": ["desktop", "cloud"],
+   "minimumContract": "1.0",
+   "egress": ["{instance}"],
    "minimumGuiVersion": "3.96.0",
    "useCases": [
     "Recording a narrated, annotated demo of a ServiceNow feature from a plain-English brief",
@@ -237,6 +252,9 @@
    },
    "mcpToolPrefix": "AndroidRuntime",
    "requiresConfig": false,
+   "hosts": ["desktop"],
+   "hostNote": "Runs an Android emulator on this computer, which a cloud container cannot.",
+   "egress": ["dl.google.com"],
    "minimumGuiVersion": "4.8.0",
    "useCases": [
     "Verifying a mobile applet, card, list or action in ServiceNow Agent after building it (sn-mobile-verify)",
@@ -265,6 +283,9 @@
    },
    "mcpToolPrefix": "Mobile",
    "requiresConfig": false,
+   "hosts": ["desktop"],
+   "hostNote": "Drives the Android emulator the Mobile (Android) runtime runs on this computer.",
+   "egress": [],
    "minimumGuiVersion": "4.8.0",
    "useCases": [
     "Verifying a mobile applet, card, list or action in ServiceNow Agent after a build (sn-mobile-verify)",
@@ -413,6 +434,9 @@
    },
    "mcpToolPrefix": "MyVoice",
    "requiresConfig": false,
+   "hosts": ["desktop"],
+   "hostNote": "Made from your voice through this computer's microphone, and run by Nova Desktop.",
+   "egress": [],
    "minimumGuiVersion": "5.4.0",
    "useCases": [
     "Narrating a demo in your own voice, made and kept on this computer",
@@ -435,10 +459,17 @@
      "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/nova-ping-v1.1.0/nova-ping-bundle-1.1.0.tgz",
      "tarballSha256": "fdc3cd60a7a337ac5a00a0ae157b917447d35e6defc85545d76d27f053af30d1",
      "downloadBytes": 12180
+    },
+    "linux-x64": {
+     "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/nova-ping-v1.1.0/nova-ping-bundle-1.1.0.tgz",
+     "tarballSha256": "fdc3cd60a7a337ac5a00a0ae157b917447d35e6defc85545d76d27f053af30d1",
+     "downloadBytes": 12180
     }
    },
    "mcpToolPrefix": "NovaPing",
    "requiresConfig": false,
+   "platformNeutral": true,
+   "egress": ["*.logic.azure.com", "*.environment.api.powerplatform.com"],
    "minimumGuiVersion": "4.20.0",
    "useCases": [
     "Send a colleague a file or a handover in Teams",
@@ -460,6 +491,7 @@
     "oauth": {}
    },
    "requiresConfig": false,
+   "egress": ["mcp.atlassian.com"],
    "minimumGuiVersion": "3.74.0",
    "useCases": [
     "Round-trip the project backlog to live Jira from sn-story-manager (CSV fallback retained)",
@@ -481,7 +513,8 @@
     "urlTemplate": "https://agent365.svc.cloud.microsoft/agents/tenants/{tenantId}/servers/{serverPath}",
     "oauth": {
      "clientIdFrom": "clientId",
-     "callbackPort": 8080
+     "callbackPort": 8080,
+     "redirect": { "desktop": "http://localhost:8080/callback", "cloud": "{origin}/api/addons/oauth/callback" }
     }
    },
    "requiresConfig": true,
@@ -505,6 +538,12 @@
      "description": "Work IQ server path segment (preview - confirm against the Microsoft Agent 365 docs if Test connection fails)"
     }
    },
+   "settings": {
+    "tenantId": "url",
+    "clientId": "oauthClientId",
+    "serverPath": "url"
+   },
+   "egress": ["agent365.svc.cloud.microsoft", "login.microsoftonline.com"],
    "minimumGuiVersion": "3.74.0",
    "useCases": [
     "Pull requirement docs / workshop notes from customer SharePoint during discovery",
@@ -525,7 +564,8 @@
     "urlTemplate": "https://agent365.svc.cloud.microsoft/agents/tenants/{tenantId}/servers/{serverPath}",
     "oauth": {
      "clientIdFrom": "clientId",
-     "callbackPort": 8080
+     "callbackPort": 8080,
+     "redirect": { "desktop": "http://localhost:8080/callback", "cloud": "{origin}/api/addons/oauth/callback" }
     }
    },
    "requiresConfig": true,
@@ -549,6 +589,12 @@
      "description": "Work IQ server path segment (preview - confirm against the Microsoft Agent 365 docs if Test connection fails)"
     }
    },
+   "settings": {
+    "tenantId": "url",
+    "clientId": "oauthClientId",
+    "serverPath": "url"
+   },
+   "egress": ["agent365.svc.cloud.microsoft", "login.microsoftonline.com"],
    "minimumGuiVersion": "3.74.0",
    "useCases": [
     "Read/write working documents in your own OneDrive from a build session"
@@ -568,7 +614,8 @@
     "urlTemplate": "https://agent365.svc.cloud.microsoft/agents/tenants/{tenantId}/servers/{serverPath}",
     "oauth": {
      "clientIdFrom": "clientId",
-     "callbackPort": 8080
+     "callbackPort": 8080,
+     "redirect": { "desktop": "http://localhost:8080/callback", "cloud": "{origin}/api/addons/oauth/callback" }
     }
    },
    "requiresConfig": true,
@@ -592,6 +639,12 @@
      "description": "Work IQ server path segment (preview - confirm against the Microsoft Agent 365 docs if Test connection fails)"
     }
    },
+   "settings": {
+    "tenantId": "url",
+    "clientId": "oauthClientId",
+    "serverPath": "url"
+   },
+   "egress": ["agent365.svc.cloud.microsoft", "login.microsoftonline.com"],
    "minimumGuiVersion": "3.74.0",
    "useCases": [
     "Post build/status updates to an engagement Teams channel",
@@ -613,6 +666,7 @@
     "auth": "none"
    },
    "requiresConfig": false,
+   "egress": ["docs.moveworks.com"],
    "minimumGuiVersion": "4.30.0",
    "useCases": [
     "Look up Moveworks Setup screens, connector options and limits while configuring a tenant",
