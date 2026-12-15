@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "lanes": {
     "EU": {
       "provider": "bedrock",
@@ -10,7 +10,8 @@
         "sonnet": "eu.anthropic.claude-sonnet-5-5",
         "haiku": "eu.anthropic.claude-haiku-5-5",
         "fable": "opus"
-      }
+      },
+      "policyModels": ["eu.anthropic.claude-sonnet-4-6", "eu.anthropic.claude-haiku-4-5-20251001-v1:0"]
     },
     "NA": {
       "provider": "bedrock",
