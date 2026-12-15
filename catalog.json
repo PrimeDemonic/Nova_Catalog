@@ -84,6 +84,11 @@
      "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/playwright-v0.0.83/playwright-mcp-bundle-0.0.83-darwin-arm64.tgz",
      "tarballSha256": "88d822d4150b017be475cc824032e49a827559ecd02a8664cf4ec056537b5567",
      "downloadBytes": 4140376
+    },
+    "linux-x64": {
+     "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/playwright-v0.0.83/playwright-mcp-bundle-0.0.83-linux-x64.tgz",
+     "tarballSha256": "f135e0b1671590e529688a8814af34e50af4a063080d535eb2556fad36673e78",
+     "downloadBytes": 4152985
     }
    },
    "mcpToolPrefix": "Playwright",
