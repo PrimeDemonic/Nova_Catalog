@@ -455,20 +455,20 @@
    "category": "mcp-server",
    "description": "Lets Claude send cards and files to a colleague’s Teams chat or a Teams channel, through the Workflows link that person shared with you. Addresses and links stay on this machine, and unattended runs never send.",
    "technicalNotes": "To Teams: Claude sends Adaptive Cards and files to a colleague's Teams chat or a Teams channel through the Workflows link that person shared. Two tools: list_addresses (read only, never a link) and send_message (the permission prompt is the approval; Ask or Allow is set on the To Teams tab of Messages). The address book and the links stay on this machine (links in the OS keychain). Unattended runs never send. A Node server with no dependencies; no third-party service beyond Microsoft Power Automate.",
-   "version": "1.1.0",
-   "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/nova-ping-v1.1.0/nova-ping-bundle-1.1.0.tgz",
-   "tarballSha256": "fdc3cd60a7a337ac5a00a0ae157b917447d35e6defc85545d76d27f053af30d1",
-   "downloadBytes": 12180,
+   "version": "1.2.0",
+   "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/nova-ping-v1.2.0/nova-ping-bundle-1.2.0.tgz",
+   "tarballSha256": "ffaff7385d131be199613b54b87c11ddf60e2a6e74160f741a1f18c136aae1e9",
+   "downloadBytes": 12446,
    "tarballs": {
     "darwin-arm64": {
-     "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/nova-ping-v1.1.0/nova-ping-bundle-1.1.0.tgz",
-     "tarballSha256": "fdc3cd60a7a337ac5a00a0ae157b917447d35e6defc85545d76d27f053af30d1",
-     "downloadBytes": 12180
+     "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/nova-ping-v1.2.0/nova-ping-bundle-1.2.0.tgz",
+     "tarballSha256": "ffaff7385d131be199613b54b87c11ddf60e2a6e74160f741a1f18c136aae1e9",
+     "downloadBytes": 12446
     },
     "linux-x64": {
-     "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/nova-ping-v1.1.0/nova-ping-bundle-1.1.0.tgz",
-     "tarballSha256": "fdc3cd60a7a337ac5a00a0ae157b917447d35e6defc85545d76d27f053af30d1",
-     "downloadBytes": 12180
+     "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/nova-ping-v1.2.0/nova-ping-bundle-1.2.0.tgz",
+     "tarballSha256": "ffaff7385d131be199613b54b87c11ddf60e2a6e74160f741a1f18c136aae1e9",
+     "downloadBytes": 12446
     }
    },
    "mcpToolPrefix": "NovaPing",
