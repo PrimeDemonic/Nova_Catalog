@@ -10,14 +10,20 @@
    { "id": "haiku", "label": "Haiku (latest)", "family": "haiku" }
   ],
   "pinned": [
+   { "id": "claude-opus-5-6", "label": "Opus 5.6", "family": "opus" },
    { "id": "claude-opus-5-5", "label": "Opus 5.5", "family": "opus" },
-   { "id": "claude-opus-5", "label": "Opus 5", "family": "opus" },
+   { "id": "claude-sonnet-5-6", "label": "Sonnet 5.6", "family": "sonnet" },
    { "id": "claude-sonnet-5-5", "label": "Sonnet 5.5", "family": "sonnet" },
-   { "id": "claude-sonnet-5", "label": "Sonnet 5", "family": "sonnet" },
+   { "id": "claude-fable-5-2", "label": "Fable 5.2", "family": "fable" },
    { "id": "claude-fable-5-1", "label": "Fable 5.1", "family": "fable" },
-   { "id": "claude-fable-5", "label": "Fable 5", "family": "fable" },
+   { "id": "claude-haiku-5-5", "label": "Haiku 5.5", "family": "haiku" },
    { "id": "claude-haiku-4-5", "label": "Haiku 4.5", "family": "haiku" }
   ]
+ },
+ "rates": {
+  "claude-opus-5-6": {"input": 4, "output": 20, "cacheWrite5m": 5, "cacheWrite1h": 8, "cacheRead": 0.2},
+  "claude-sonnet-5-6": {"input": 2, "output": 10, "cacheWrite5m": 2.5, "cacheWrite1h": 4, "cacheRead": 0.1},
+  "claude-fable-5-2": {"input": 8, "output": 40, "cacheWrite5m": 10, "cacheWrite1h": 16, "cacheRead": 0.2}
  },
  "sdkBundles": [
   {

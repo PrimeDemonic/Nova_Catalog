@@ -1,0 +1,86 @@
+{
+  "version": "2026.12.3",
+  "schema": 2,
+  "routes": {
+    "cf-bedrock-eu": {
+      "provider": "bedrock",
+      "region": "eu-west-2",
+      "awsProfile": "nova-bedrock-eu",
+      "models": {
+        "opus": "eu.anthropic.claude-sonnet-4-6",
+        "sonnet": "eu.anthropic.claude-sonnet-4-6",
+        "haiku": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "fable": "opus"
+      },
+      "id": "cf-bedrock-eu",
+      "label": "Bedrock EU (Opus work runs on Sonnet 4.6)",
+      "owner": "crossfuze",
+      "residency": "EU",
+      "policyModels": [
+        "eu.anthropic.claude-sonnet-4-6",
+        "eu.anthropic.claude-haiku-4-5-20251001-v1:0"
+      ]
+    },
+    "cf-bedrock-na": {
+      "provider": "bedrock",
+      "region": "us-east-1",
+      "awsProfile": "nova-bedrock-na",
+      "models": {
+        "opus": "us.anthropic.claude-sonnet-4-6",
+        "sonnet": "us.anthropic.claude-sonnet-4-6",
+        "haiku": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "fable": "opus"
+      },
+      "id": "cf-bedrock-na",
+      "label": "Bedrock NA (Opus work runs on Sonnet 4.6)",
+      "owner": "crossfuze",
+      "residency": "NA",
+      "policyModels": [
+        "us.anthropic.claude-sonnet-4-6",
+        "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+      ]
+    },
+    "cf-vertex-eu": {
+      "id": "cf-vertex-eu",
+      "label": "Vertex EU",
+      "provider": "vertex",
+      "owner": "crossfuze",
+      "residency": "EU",
+      "gcpProject": "REPLACE_WITH_GCP_PROJECT",
+      "location": "eu",
+      "models": {
+        "opus": "claude-opus-5-5",
+        "sonnet": "claude-sonnet-5-5",
+        "haiku": "claude-haiku-4-5@20251001",
+        "fable": "opus"
+      },
+      "fallbackModels": {
+        "sonnet": "claude-sonnet-4-5@20250929",
+        "haiku": "claude-haiku-4-5@20251001"
+      }
+    },
+    "cf-foundry-na": {
+      "id": "cf-foundry-na",
+      "label": "Foundry NA",
+      "provider": "foundry",
+      "owner": "crossfuze",
+      "residency": "NA",
+      "resource": "REPLACE_WITH_FOUNDRY_RESOURCE",
+      "dataZone": "US",
+      "models": {
+        "opus": "claude-opus-5-5",
+        "sonnet": "claude-sonnet-5-5",
+        "haiku": "claude-haiku-4-5",
+        "fable": "opus"
+      },
+      "fallbackModels": {
+        "sonnet": "claude-sonnet-4-5",
+        "haiku": "claude-haiku-4-5"
+      }
+    }
+  },
+  "defaults": {
+    "EU": "cf-bedrock-eu",
+    "NA": "cf-bedrock-na"
+  }
+}
