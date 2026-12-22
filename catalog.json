@@ -56,6 +56,28 @@
    "shortLabel": "SDK",
    "description": "Lets Claude build and deploy scoped applications as code, including flows, playbooks, tables, access controls and integrations. Nova downloads it once for this machine; switch it on in each project that uses it.",
    "technicalNotes": "Bundled @servicenow/sdk + @servicenow/glide for authoring Flow Designer flows, Playbooks, Script Includes, ACLs, REST Messages, Connection Aliases, and more declaratively in TypeScript.",
+   "version": "4.15.0",
+   "glideVersion": "27.0.5",
+   "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/sdk-v4.15.0/sdk-bundle-4.15.0.tgz",
+   "tarballSha256": "e7e081e1d358ca15b22a3b93044946bd88fe0216b2dd5c257daa55de8279bd70",
+   "downloadBytes": 69295826,
+   "tarballs": {
+    "darwin-arm64": {
+     "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/sdk-v4.15.0/sdk-bundle-4.15.0-darwin-arm64.tgz",
+     "tarballSha256": "8c514d79de69d081487ce702c0b3532f085fb3fc88d72debe43c81dd46fd6b05",
+     "downloadBytes": 69010063
+    }
+   },
+   "minimumGuiVersion": "5.20.0",
+   "targetReleaseFamily": "yokohama",
+   "releaseSummary": "Quality release over 4.14.x. Glide stays 27.0.5, and saved logins carry over in both directions. A published flow now stays published when you transform it, subflow inputs inside a For Each resolve to the loop item, and a step you remove is removed on the instance. Transform and build keep more of an existing app. BEFORE YOU UPDATE: an app that adds a choice to a standard table's field (for example an incident subcategory) no longer builds; add that choice on the instance instead. The first rebuild of an app rewrites some defaults (such as false instead of empty), so review that first set of changes. Change version between stories, not in the middle of one. After an install, check that each flow is published and active: the install still succeeds when only some of them activate. `now-sdk move` puts existing records into a global app and Nova asks each time. Upstream notes: https://github.com/ServiceNow/sdk/releases/tag/v4.15.0"
+  },
+  {
+   "id": "servicenow-sdk",
+   "displayName": "Fluent SDK",
+   "shortLabel": "SDK",
+   "description": "Lets Claude build and deploy scoped applications as code, including flows, playbooks, tables, access controls and integrations. Nova downloads it once for this machine; switch it on in each project that uses it.",
+   "technicalNotes": "Bundled @servicenow/sdk + @servicenow/glide for authoring Flow Designer flows, Playbooks, Script Includes, ACLs, REST Messages, Connection Aliases, and more declaratively in TypeScript.",
    "version": "4.14.2",
    "glideVersion": "27.0.5",
    "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/sdk-v4.14.2/sdk-bundle-4.14.2.tgz",
