@@ -303,15 +303,15 @@
    "bundledWith": "android-runtime",
    "description": "Lets Claude work the project’s own Android device: read what is on screen, tap, take screenshots and record video. It is installed and switched on with Mobile (Android), not on its own.",
    "technicalNotes": "Nova's Mobile MCP (nova-mobile): Claude's hands on the project's own Android device. Starts and stops the emulator (headless by default), lists what is on screen as a short filtered list (about 90% fewer tokens than the raw accessibility tree, refs kept), taps by ref only on the element Claude was shown, screenshots, and records MP4s to the project's screenshots/ folder. Pinned to the project's device: another project's device, and every call in a project without Mobile, is refused. One Claude session holds a device at a time. It stops the device automation it starts (mobilecli daemon, app_process, adb forwards) when the session ends. Installed and enabled by the Mobile (Android) runtime, not on its own. Bundles mobile-mcp 1.0.5 (Apache-2.0), mobilecli 1.0.13 (FSL-1.1-ALv2, terms included) and scrcpy 4.1 (Apache-2.0); nothing from Google or ServiceNow. Windows x64 and Apple Silicon Macs.",
-   "version": "1.0.1",
-   "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/mobile-v1.0.1/mobile-mcp-bundle-1.0.1.tgz",
-   "tarballSha256": "a544838d9e6cac450c7e3e797511868af9ab1a305f44db6470125c9a342f14f5",
-   "downloadBytes": 33809732,
+   "version": "1.0.2",
+   "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/mobile-v1.0.2/mobile-mcp-bundle-1.0.2.tgz",
+   "tarballSha256": "4768af2bcbb4ffe81830dec800c72db4348ef3f1adf3cdba022c5e082b8a7c89",
+   "downloadBytes": 34084988,
    "tarballs": {
     "darwin-arm64": {
-     "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/mobile-v1.0.1/mobile-mcp-bundle-1.0.1-darwin-arm64.tgz",
-     "tarballSha256": "1d880a0df19c4655b2d2652e2f9f5d68932954804884c318ef47b6c304c64459",
-     "downloadBytes": 34544460
+     "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/mobile-v1.0.2/mobile-mcp-bundle-1.0.2-darwin-arm64.tgz",
+     "tarballSha256": "aececba7b723b9ca71faf0e1960843ec6fd06339c662a4bd2f926bb7e698441a",
+     "downloadBytes": 34797152
     }
    },
    "mcpToolPrefix": "Mobile",
