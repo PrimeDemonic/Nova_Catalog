@@ -219,6 +219,128 @@
    ]
   },
   {
+   "id": "playwright",
+   "recommended": true,
+   "displayName": "Playwright",
+   "shortLabel": "PW",
+   "description": "Lets Claude drive a real browser on your instance to check flows, workspaces, portals, dashboards and playbooks, and to take screenshots. Each project keeps its own browser profile and sign-in; the browser is downloaded when you install.",
+   "technicalNotes": "Drive a real browser for ServiceNow UI work — flow validation, workspace probing, portal smoke, dashboard verification, playbook UI checks. Per-project Chromium profile preserves saved passwords, history, and any persistent cookies (incl. SN 'Remember me' sessions when ticked at login).",
+   "version": "0.0.88",
+   "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/playwright-v0.0.88/playwright-mcp-bundle-0.0.88.tgz",
+   "tarballSha256": "ead1e296852c39348c51a3c1541465ae98407d11145cbe87275ad6eca8d7dac0",
+   "downloadBytes": 4303782,
+   "tarballs": {
+    "darwin-arm64": {
+     "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/playwright-v0.0.88/playwright-mcp-bundle-0.0.88-darwin-arm64.tgz",
+     "tarballSha256": "99e1cf094d411c2c1ce32bb144ecb55cf167556be298e6a3578392a7bd056e3c",
+     "downloadBytes": 4295181
+    },
+    "linux-x64": {
+     "tarballUrl": "https://github.com/PrimeDemonic/Nova_Catalog/releases/download/playwright-v0.0.88/playwright-mcp-bundle-0.0.88-linux-x64.tgz",
+     "tarballSha256": "521a77ea44c4cbab9a59f5fc8b012ee98cd72537e1ecd8a124da4ab30a777734",
+     "downloadBytes": 4292065
+    }
+   },
+   "mcpToolPrefix": "Playwright",
+   "postInstallCommands": [
+    {
+     "cmd": "node",
+     "args": [
+      "./bin/install-browser.js",
+      "chromium"
+     ]
+    }
+   ],
+   "requiresConfig": true,
+   "configSchema": {
+    "browser": {
+     "type": "select",
+     "options": [
+      "chromium",
+      "firefox",
+      "webkit"
+     ],
+     "default": "chromium",
+     "label": "Browser engine"
+    },
+    "headed": {
+     "type": "boolean",
+     "default": true,
+     "label": "Show browser window (headed mode)",
+     "description": "Headed mode lets you watch the automation. Disable for headless / CI."
+    },
+    "screenshotsDir": {
+     "type": "path-relative-to-project",
+     "default": "screenshots",
+     "label": "Screenshots folder",
+     "description": "Where Playwright saves screenshots. Path is relative to project root."
+    },
+    "profileDir": {
+     "type": "path-relative-to-appdata",
+     "default": "playwright-profiles/{projectId}",
+     "label": "Browser profile folder",
+     "description": "Persistent Chromium profile per project. Preserves saved passwords, history, localStorage, and any cookies the server flags as persistent. SN's default session cookie is session-only — tick 'Remember me' at login if you want auth to survive browser close. Per-project keeps SN instance sessions isolated. With 'Browser profile per session' on slots, this folder is the first session's profile; a second session at the same time uses '<folder>~s2', a third '~s3', and so on, each keeping its own sign-in."
+    },
+    "profileMode": {
+     "type": "select",
+     "options": [
+      "slots",
+      "single",
+      "isolated"
+     ],
+     "default": "slots",
+     "label": "Browser profile per session",
+     "description": "slots: each session that runs at the same time gets its own browser profile, so two sessions in one project can both use the browser, and each profile keeps its own sign-in. When every slot is busy, a session gets a temporary browser (signed out, nothing saved). single: every session shares one profile, as before; a second session sees 'Browser is already in use'. isolated: every session starts signed out and nothing is saved to disk."
+    },
+    "maxSlots": {
+     "type": "select",
+     "options": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "8"
+     ],
+     "default": "4",
+     "label": "Browser profiles per project (slots mode)",
+     "description": "How many sessions of one project can each have a saved browser profile at the same time. Each profile that has been used takes up to about 0.5 GB of disk. The Project Doctor lists them and can remove slots unused for 30 days."
+    },
+    "actionTimeoutMs": {
+     "type": "select",
+     "options": [
+      "5000",
+      "10000",
+      "15000",
+      "30000",
+      "60000"
+     ],
+     "default": "15000",
+     "label": "Action timeout (ms)",
+     "description": "Client-side timeout for each Playwright action (click, screenshot, etc.). Playwright's own default of 5000ms is often too tight for ServiceNow UIs on corporate networks - screenshots wait on webfonts that can stall at a proxy."
+    }
+   },
+   "hosts": ["desktop", "cloud"],
+   "minimumContract": "1.0",
+   "settings": {
+    "browser": "arg:--browser",
+    "headed": "argIfFalse:--headless",
+    "screenshotsDir": "configJson",
+    "profileDir": "arg:--user-data-dir",
+    "profileMode": "host:browser-profiles",
+    "maxSlots": "host:browser-profiles",
+    "actionTimeoutMs": "arg:--timeout-action"
+   },
+   "egress": ["cdn.playwright.dev", "playwright.download.prss.microsoft.com", "{instance}"],
+   "minimumGuiVersion": "5.24.0",
+   "useCases": [
+    "Building or validating Flow Designer flows",
+    "Workspace + UI Builder verification",
+    "Portal page + theme smoke",
+    "Dashboard / Performance Analytics visualisation review",
+    "Playbook UI validation"
+   ]
+  },
+  {
    "id": "nova-recorder",
    "recommended": true,
    "displayName": "Demo recorder",
